@@ -1,0 +1,101 @@
+body {
+  background: #f6f4ef;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.stars {
+  color: #f0a500;
+  letter-spacing: 1px;
+}
+
+.stars .off {
+  color: #d8d2c4;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f0a500;
+  color: #212529;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.avatar.big {
+  width: 88px;
+  height: 88px;
+  font-size: 2rem;
+}
+
+.dev-card {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.dev-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.skill {
+  background: #fff3cd;
+  color: #7a5200;
+  font-weight: 500;
+}
+
+/* chat */
+.chat-box {
+  height: 380px;
+  overflow-y: auto;
+  background: #faf9f6;
+}
+
+.bubble {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.bubble.me {
+  background: #212529;
+  color: #fff;
+  margin-left: auto;
+}
+
+.bubble.them {
+  background: #fff;
+  border: 1px solid #e3ded3;
+}
+
+.bubble small {
+  display: block;
+  font-size: 0.7rem;
+  opacity: 0.6;
+}
+
+/* star picker on the review form */
+.star-pick {
+  font-size: 2rem;
+  color: #d8d2c4;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0 2px;
+}
+
+.star-pick.on {
+  color: #f0a500;
+}

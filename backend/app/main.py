@@ -1,11 +1,13 @@
-import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from .database import Base, engine
 from .routers import admin, auth, developers, jobs, users
+
+WEB_DIR = Path(__file__).resolve().parents[2] / "web"
 
 
 @asynccontextmanager
@@ -16,21 +18,12 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="DevHive API", version="1.0.0", lifespan=lifespan)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=os.getenv("DEVHIVE_CORS", "http://localhost:3000,http://127.0.0.1:3000").split(","),
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
+# API routes (registered first, so they win over static files)
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(developers.router)
 app.include_router(jobs.router)
 app.include_router(admin.router)
 
-
-@app.get("/", tags=["health"])
-def health():
-    return {"status": "ok", "app": "DevHive API"}
+# The website: plain HTML/CSS/JS pages in /web, e.g. http://localhost:8000/login.html
+app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")

@@ -175,27 +175,3 @@ class MessageOut(UtcModel):
     body: str
     created_at: datetime
     sender: UserBrief
-
-
-# ---------- admin ----------
-class AdminJobOut(UtcModel):
-    id: int
-    title: str
-    budget: float
-    status: str
-    created_at: datetime
-    client: UserBrief
-    developer: UserBrief
-    review: ReviewOut | None
-
-
-class StatsOut(BaseModel):
-    users: int
-    developers: int
-    clients: int
-    banned: int
-    jobs: int
-    jobs_by_status: dict[str, int]
-    reviews: int
-    avg_rating: float | None
-    messages: int

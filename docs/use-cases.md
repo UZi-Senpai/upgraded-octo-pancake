@@ -29,14 +29,12 @@ flowchart LR
         UC11((Rate & review developer))
         UC12((View dashboard))
         UC13((Ban / unban user))
-        UC14((Delete review))
-        UC15((View platform stats))
     end
 
     Guest --- UC1 & UC2 & UC3 & UC4
     Client --- UC3 & UC4 & UC5 & UC6 & UC8 & UC9 & UC10 & UC11 & UC12
     Dev --- UC3 & UC4 & UC5 & UC7 & UC9 & UC12
-    Admin --- UC13 & UC14 & UC15 & UC2
+    Admin --- UC13 & UC2
 ```
 
 > Client and Developer are both specialisations of a *Registered User*, and both inherit **Log in** and **Edit profile**.
@@ -63,7 +61,7 @@ flowchart LR
 | | |
 |---|---|
 | **Actor** | Any |
-| **Main flow** | 1. Open *Find developers*. 2. Enter a keyword, skill or maximum rate, and choose a sort order. 3. The system shows matching developer cards with rating and rate. |
+| **Main flow** | 1. Open *Find developers*. 2. Type a keyword (name or skill) and press **Search**. 3. The system shows matching developer cards, best rated first, with rating and hourly rate. |
 | **Alternate flow** | 3a. No match: show an empty state with a hint to change the filters. |
 
 ## UC-6 Hire developer
@@ -96,7 +94,7 @@ flowchart LR
 |---|---|
 | **Actor** | Client |
 | **Precondition** | The job is **accepted** and belongs to this client. |
-| **Main flow** | 1. Click **Mark as completed** and confirm. 2. The status becomes **completed**. 3. The review form appears. |
+| **Main flow** | 1. Click **Mark as completed** and confirm. 2. The status becomes **completed**. 3. The review form appears on the job page. |
 
 ## UC-11 Rate & review developer
 | | |
@@ -110,11 +108,5 @@ flowchart LR
 | | |
 |---|---|
 | **Actor** | Admin |
-| **Main flow** | 1. Open Admin, then the **Users** tab. 2. Search for the user. 3. Click **Ban** and confirm. 4. The system marks the user as banned. They are logged out on their next request and hidden from search. |
+| **Main flow** | 1. Open the **Admin** page. 2. Find the user in the users table. 3. Click **Ban** and confirm. 4. The system marks the user as banned. They are logged out on their next request and hidden from search. |
 | **Alternate flow** | 3a. The target is an admin: not allowed. 3b. Clicking **Unban** restores access. |
-
-## UC-14 Delete review
-| | |
-|---|---|
-| **Actor** | Admin |
-| **Main flow** | 1. Open Admin, then the **Reviews** tab. 2. Click **Delete** on a review and confirm. 3. The review is removed and the developer's average is recalculated. |

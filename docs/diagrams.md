@@ -6,8 +6,12 @@ All diagrams use **Mermaid**. They render directly on GitHub, in VS Code (with t
 
 ```mermaid
 flowchart LR
-    B[Browser] -->|HTTP| FE["Next.js frontend<br/>localhost:3000"]
-    FE -->|"REST / JSON + JWT<br/>fetch()"| API["FastAPI backend<br/>localhost:8000"]
+    B["Browser<br/>HTML + Bootstrap + JS"] -->|"GET pages<br/>index.html, job.html …"| STATIC["StaticFiles<br/>/web folder"]
+    B -->|"fetch() REST / JSON + JWT"| API["FastAPI routers<br/>/auth /developers /jobs /admin"]
+    subgraph Server["FastAPI server · localhost:8000"]
+        STATIC
+        API
+    end
     API --> ORM[SQLAlchemy ORM]
     ORM --> DB[("SQLite<br/>devhive.db")]
 ```
@@ -154,7 +158,7 @@ stateDiagram-v2
 sequenceDiagram
     actor C as Client
     actor D as Developer
-    participant FE as Next.js
+    participant FE as Web page (JS)
     participant API as FastAPI
     participant DB as SQLite
 
@@ -196,7 +200,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     actor U as User
-    participant FE as Next.js
+    participant FE as Web page (JS)
     participant API as FastAPI
     participant DB as SQLite
     U->>FE: email/username + password
@@ -204,7 +208,7 @@ sequenceDiagram
     API->>DB: SELECT user
     API->>API: bcrypt.checkpw, check is_banned
     API-->>FE: {access_token: JWT}
-    FE->>FE: store token in localStorage
+    FE->>FE: save token in localStorage
     FE->>API: GET /auth/me (Authorization: Bearer JWT)
     API->>API: decode JWT, load user, reject if banned
     API-->>FE: User

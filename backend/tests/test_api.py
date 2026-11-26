@@ -106,12 +106,9 @@ def test_chat_only_for_participants(client):
 def test_search_developers(client):
     signup(client, "alice", "developer", title="Frontend", skills="react, nextjs", hourly_rate=40)
     signup(client, "bob", "developer", title="Backend", skills="python, django", hourly_rate=20)
-    names = [d["username"] for d in client.get("/developers?skill=python").json()]
-    assert names == ["bob"]
-    names = [d["username"] for d in client.get("/developers?max_rate=30").json()]
-    assert names == ["bob"]
-    names = [d["username"] for d in client.get("/developers?q=front").json()]
-    assert names == ["alice"]
+    assert [d["username"] for d in client.get("/developers?q=python").json()] == ["bob"]
+    assert [d["username"] for d in client.get("/developers?q=front").json()] == ["alice"]
+    assert len(client.get("/developers").json()) == 2
 
 
 def test_admin_ban(client):
@@ -128,5 +125,12 @@ def test_admin_ban(client):
     assert client.get("/auth/me", headers=dev_h).status_code == 403
     assert client.get("/developers/alice").status_code == 404
 
-    stats = client.get("/admin/stats", headers=admin_h).json()
-    assert stats["banned"] == 1 and stats["developers"] == 1
+    # unban restores access
+    client.patch(f"/admin/users/{me['id']}/ban", headers=admin_h)
+    assert client.post("/auth/login", json={"login": "alice", "password": "secret123"}).status_code == 200
+
+
+def test_website_is_served(client):
+    r = client.get("/")
+    assert r.status_code == 200 and "DevHive" in r.text
+    assert client.get("/login.html").status_code == 200
